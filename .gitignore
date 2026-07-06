@@ -8,5 +8,11 @@
 __pycache__/
 *.pyc
 
-# VS Code Settings (optional)
+# Database
+*.db
+
+# VS Code Settings
 .vscode/
+
+# macOS
+.DS_Store

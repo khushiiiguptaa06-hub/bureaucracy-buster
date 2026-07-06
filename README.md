@@ -1,137 +1,251 @@
-# Bureaucracy Buster 
+# Bureaucracy Buster
 
-### AI-powered Scholarship Information Extraction Pipeline
+### AI-Powered Scholarship Search & Information Extraction System
 
-Bureaucracy Buster is a Python-based AI application that automatically extracts important information from scholarship PDF documents and converts unstructured text into structured JSON.
+A full-stack AI application that extracts scholarship information from PDF documents, stores it in a structured database, and provides an interactive search interface.
 
-Instead of manually reading lengthy scholarship brochures, the application processes PDF files, extracts the text, sends it to a Large Language Model (Groq Llama 3.3), and returns clean, structured scholarship information.
+> Transforming lengthy scholarship PDFs into a searchable database using Generative AI.
 
 ---
 
-##  Features
+## Overview
 
--  Extract text from scholarship PDF documents
--  AI-powered information extraction using Groq (Llama 3.3)
--  Convert unstructured text into structured JSON
--  Process multiple scholarship PDFs automatically
--  Secure API key management using `.env`
--  Modular project structure following software engineering principles
+Finding relevant scholarships is often frustrating because students must manually read lengthy PDF documents to locate eligibility criteria, deadlines, award details, and application links.
+
+**Bureaucracy Buster** automates this process by extracting text from scholarship PDFs, using a Large Language Model (LLM) to convert unstructured information into structured data, storing it in a SQLite database, and providing an interactive Streamlit dashboard for instant searching.
+
+---
+
+## Problem Statement
+
+Students spend hours searching through large scholarship documents just to answer questions like:
+
+- Am I eligible?
+- What is the deadline?
+- How much is the scholarship worth?
+- Where do I apply?
+
+The information exists, but it is scattered across long PDFs and difficult to search efficiently.
+
+---
+
+## Solution
+
+Bureaucracy Buster automates scholarship discovery through the following pipeline:
+
+- Extracts text from scholarship PDFs
+- Uses Groq Llama 3 to structure the information
+- Stores the extracted data in a SQLite database
+- Allows users to instantly search scholarships through a Streamlit web application
+
+---
+
+## Features
+
+- PDF text extraction using **pdfplumber**
+- AI-powered information extraction with **Groq Llama 3**
+- Structured scholarship storage in **SQLite**
+- Dynamic keyword-based scholarship search
+- Interactive Streamlit dashboard
+- Secure API key management using `.env`
+
+---
+
+## Workflow
+
+1. Extract text from scholarship PDFs
+2. Use Groq LLM to generate structured scholarship information
+3. Store extracted records in a SQLite database
+4. Search scholarships through an interactive Streamlit dashboard
+
+---
+
+## Project Architecture
+
+> *(Architecture diagram will be added after the project is fully completed.)*
+
+```
+Scholarship PDFs
+        │
+        ▼
+ PDF Text Extraction
+        │
+        ▼
+ Groq LLM
+        │
+        ▼
+ Structured JSON
+        │
+        ▼
+ SQLite Database
+        │
+        ▼
+ Streamlit Dashboard
+```
+
+---
+
+## Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Core Programming Language |
+| pdfplumber | PDF Text Extraction |
+| Groq API (Llama 3.3) | AI Information Extraction |
+| SQLite | Database |
+| Pandas | SQL Query Handling |
+| Streamlit | Web Dashboard |
+| Git & GitHub | Version Control |
+
+---
+
+## Project Status
+
+Current Version: **In Development**
+
+Completed:
+- PDF Text Extraction
+- AI-based Information Extraction
+- SQLite Database Integration
+- Interactive Streamlit Dashboard
+- Scholarship Search Functionality
+
+Planned:
+- OCR Support
+- PDF Upload through Dashboard
+- Improved UI/UX
+- Deployment
 
 ---
 
 ## Project Structure
 
-```text
+```
 Bureaucracy_Buster/
 │
-├── ai_brain.py          # AI extraction module
-├── extractor.py         # PDF text extraction
-├── main.py              # Main pipeline
-├── raw_pdfs/            # Input PDF files
-├── scanned_pdfs/        # Scanned PDFs (future OCR support)
+├── raw_pdfs/
+├── scanned_pdfs/
+│
+├── extractor.py
+├── ai_brain.py
+├── database_builder.py
+├── db_utils.py
+├── main.py
+├── app.py
+│
 ├── requirements.txt
 ├── README.md
-├── .gitignore
-└── .env                 # Not included in GitHub
+└── .gitignore
 ```
 
 ---
 
-##  Technologies Used
+## How It Works
 
-- Python
-- pdfplumber
-- Groq API
-- Llama 3.3 70B
-- JSON
-- python-dotenv
-
----
-
-##  Workflow
-
-```text
-PDF Documents
-      │
-      ▼
-PDF Text Extraction
-      │
-      ▼
-Groq LLM
-      │
-      ▼
-Structured JSON
-      │
-      ▼
-Final Scholarship Dataset
-```
+1. Place scholarship PDFs inside the `raw_pdfs` folder.
+2. Run `main.py` to:
+   - Extract text
+   - Process it using Groq AI
+   - Store structured data in SQLite
+3. Launch the Streamlit application.
+4. Search scholarships instantly using keywords.
 
 ---
 
-##  JSON Output Format
+## Installation
 
-```json
-{
-    "scholarship_name": "ICCR Scholarships Academic Year 2026-27",
-    "eligibility_criteria": "Foreign Students",
-    "deadline": null,
-    "award_amount": null,
-    "application_link": "https://a2ascholarships.iccr.gov.in"
-}
-```
-
----
-
-##  Installation
-
-Clone the repository
+Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/khushiiiguptaa06-hub/bureaucracy-buster.git
 ```
 
-Move into the project
+Move into the project directory:
 
 ```bash
-cd Bureaucracy_Buster
+cd bureaucracy-buster
 ```
 
-Install dependencies
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it (Windows):
+
+```bash
+.venv\Scripts\activate
+```
+
+Install the project dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Create a `.env` file
-
-```text
-GROQ_API_KEY=your_api_key_here
-```
-
-Run the project
+Generate the scholarship database:
 
 ```bash
 python main.py
 ```
 
----
+Launch the dashboard:
 
-##  Future Improvements
-
-- OCR support for scanned PDFs
-- Export results to CSV and Excel
-- Streamlit web application
-- Better prompt engineering
-- Deadline normalization
-- Award amount standardization
-- Scholarship search interface
+```bash
+streamlit run app.py
+```
 
 ---
 
-##  Author
+## Example Search
+
+Search using keywords such as:
+
+- Engineering
+- Merit
+- Foreign
+- ICCR
+- PM Scholarship
+
+The dashboard instantly filters matching scholarships from the database.
+
+---
+
+## Future Improvements
+
+- Upload PDFs directly through the web interface
+- OCR support for scanned documents
+- Responsive and user-friendly dashboard UI
+- Scholarship analytics and visualizations
+- Cloud deployment
+- User authentication
+- Bookmark favorite scholarships
+
+---
+
+## Demo
+
+Demo GIF and architecture diagram will be added in the final version of the project.
+
+---
+
+## Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+Feel free to fork the repository and submit a pull request.
+
+---
+
+## License
+
+This project is intended for educational and portfolio purposes.
+
+---
+
+## Author
 
 **Khushi Gupta**
 
-B.Tech Computer Science Engineering
-
-Aspiring AI/ML Engineer 
+GitHub: https://github.com/khushiiiguptaa06-hub
