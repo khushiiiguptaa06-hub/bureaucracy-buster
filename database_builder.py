@@ -3,13 +3,12 @@ import sqlite3
 
 def save_to_database(all_scholarships):
 
-    # Connect to database
+
     connection = sqlite3.connect("scholarships.db")
 
-    # Create cursor
     cursor = connection.cursor()
 
-    # Create table if it doesn't exist
+
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS scholarships (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -21,8 +20,18 @@ def save_to_database(all_scholarships):
     )
     """)
 
-    # Insert all scholarship records
+   
+    cursor.execute("DELETE FROM scholarships")
+    cursor.execute("DELETE FROM sqlite_sequence WHERE name='scholarships'")
+
+    
     for scholarship in all_scholarships:
+
+        scholarship_name = scholarship.get("scholarship_name")
+
+       
+        if not scholarship_name or not str(scholarship_name).strip():
+            continue
 
         cursor.execute("""
         INSERT INTO scholarships (
@@ -35,17 +44,17 @@ def save_to_database(all_scholarships):
         VALUES (?, ?, ?, ?, ?)
         """,
         (
-            scholarship["scholarship_name"],
-            scholarship["eligibility_criteria"],
-            scholarship["deadline"],
-            scholarship["award_amount"],
-            scholarship["application_link"]
+            scholarship.get("scholarship_name"),
+            scholarship.get("eligibility_criteria"),
+            scholarship.get("deadline"),
+            scholarship.get("award_amount"),
+            scholarship.get("application_link")
         ))
 
-    # Save changes
+    
     connection.commit()
 
-    # Verify data
+    
     cursor.execute("SELECT * FROM scholarships")
 
     rows = cursor.fetchall()
@@ -55,5 +64,5 @@ def save_to_database(all_scholarships):
     for row in rows:
         print(row)
 
-    # Close database
+    
     connection.close()

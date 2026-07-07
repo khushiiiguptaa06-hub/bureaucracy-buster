@@ -1,7 +1,8 @@
+import json
+import os
+
 from dotenv import load_dotenv
 from groq import Groq
-import os
-import json
 
 load_dotenv()
 
@@ -12,12 +13,9 @@ client = Groq(
 
 def extract_scholarship_data(text):
 
-    response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[
-            {
-                "role": "user",
-                "content": f"""
+    prompt = f"""
+You are an AI assistant that extracts scholarship information from PDF text.
+
 Extract the following fields:
 
 - scholarship_name
@@ -26,21 +24,54 @@ Extract the following fields:
 - award_amount
 - application_link
 
-Return ONLY valid JSON.
+Rules:
+- Return ONLY valid JSON.
+- Do NOT use markdown.
+- Do NOT use code fences.
+- Do NOT explain anything.
+- Do NOT include any text before or after the JSON.
+- If a field is missing, return null.
+- Do NOT guess or hallucinate information.
 
-Do not use markdown.
-Do not use code fences.
-Do not explain anything.
-Do not include any text before or after the JSON.
+Output format:
+
+{{
+    "scholarship_name": "",
+    "eligibility_criteria": "",
+    "deadline": "",
+    "award_amount": "",
+    "application_link": ""
+}}
 
 Scholarship Text:
 
 {text}
 """
+
+    response = client.chat.completions.create(
+        model="llama-3.3-70b-versatile",
+        temperature=0,
+        messages=[
+            {
+                "role": "user",
+                "content": prompt
             }
         ]
     )
 
-    data = json.loads(response.choices[0].message.content)
+    try:
+        data = json.loads(response.choices[0].message.content)
+
+    except json.JSONDecodeError:
+
+        print("\nInvalid JSON returned by Groq.\n")
+
+        data = {
+            "scholarship_name": None,
+            "eligibility_criteria": None,
+            "deadline": None,
+            "award_amount": None,
+            "application_link": None
+        }
 
     return data
